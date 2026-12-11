@@ -10,6 +10,10 @@
 7. Проверена работа приложения: счетчик посещений успешно растет.
 8. Выполнено обновление веб-сервиса на новую версию (RollingUpdate с `flask:v5`).
 
+## [NEW] Новая часть: Ingress и Headlamp
+9. **[NEW]** Проверено состояние кластера и сервисов, включен аддон Ingress в Minikube, создан и применен манифест `ingress.yml` для маршрутизации `devops-flask-app.com` на `prod-service-devops` (порт `12345`), маршрутизация проверена через `curl`.
+10. **[NEW]** Установлен веб-интерфейс Headlamp через Helm в пространство имен `headlamp`, настроен `ServiceAccount` `headlamp-admin` с ролью `cluster-admin`, получен токен и проверена работа панели через `kubectl port-forward`.
+
 ## Структура проектов
 - `flask_redis/` — исходный код приложения (app.py, Dockerfile, requirements.txt).
 - `flask_redis_k8s/` — манифесты Kubernetes для развертывания.
@@ -19,6 +23,7 @@
 - `flask-service.yaml` — манифест Flask Service (LoadBalancer).
 - `redis.yaml` — манифест Redis Deployment.
 - `redis-service.yaml` — манифест Redis Service (ClusterIP).
+- **[NEW]** `ingress.yml` — манифест Ingress для маршрутизации трафика через NGINX Ingress Controller.
 
 ## Скриншоты (папка `скрины`)
 
@@ -46,3 +51,20 @@
 | `20-rollout-events.png` | События обновления |
 | `21-rollout-success.png` | Статус успешного завершения обновления |
 | `22-final-result-v5.png` | Финальный результат в браузере |
+
+### [NEW] скрин (Ingress и Headlamp)
+
+| Файл | Что изображено на скриншоте |
+| :--- | :--- |
+| `01-minikube-status-and-services.png` | Проверка статуса Minikube, ноды и сервисов |
+| `02-ingress-addon-enabled.png` | Включение аддона Ingress в Minikube |
+| `03-ingress-nginx-pods.png` | Проверка статуса подов контроллера Ingress в пространстве имен ingress-nginx |
+| `04-ingress-manifest-and-apply.png` | Содержимое ingress.yml и применение манифеста через kubectl apply |
+| `05-ingress-get-address.png` | Проверка ресурса Ingress и адреса 192.168.49.2 |
+| `06-ingress-curl-check.png` | Проверка маршрутизации через curl по хосту devops-flask-app.com |
+| `07-headlamp-helm-repo-update.png` | Добавление репозитория Headlamp и обновление списка чартов |
+| `08-headlamp-helm-install.png` | Установка Headlamp через Helm в пространство имен headlamp |
+| `09-headlamp-pod-and-sa.png` | Статус пода Headlamp и создание учетной записи headlamp-admin |
+| `10-headlamp-rbac-token-portforward.png` | Создание ClusterRoleBinding, генерация токена и запуск kubectl port-forward |
+| `11-headlamp-auth-token.png` | Экран аутентификации Headlamp с введенным токеном в браузере |
+| `12-headlamp-dashboard-overview.png` | Главный экран обзора кластера в веб-интерфейсе Headlamp |
